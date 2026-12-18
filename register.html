@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Registration | travel.ligo</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #dff6ff, #e9f0ff);
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .navbar {
+            max-width: 1100px;
+            margin: auto;
+            padding: 18px 25px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #173b57;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #00a9c7;
+        }
+
+        .navbar a:last-child {
+            color: #1689a8;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 35px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px #00000012;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .heading h1 {
+            color: #173b57;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #777;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #263b50;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd6df;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #00a9c7;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #009fbd;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #087e9a;
+        }
+
+        button:disabled {
+            background: #7ab8c6;
+            cursor: not-allowed;
+        }
+
+        .status-message {
+            display: none;
+            margin-top: 16px;
+            padding: 13px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .status-message.success {
+            display: block;
+            background: #e6f7f5;
+            color: #0b6b62;
+            border: 1px solid #9fdcd4;
+        }
+
+        .status-message.error {
+            display: block;
+            background: #fdecec;
+            color: #9e2a2b;
+            border: 1px solid #f5b7b7;
+        }
+
+        .note {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            travel<span>.ligo</span>
+        </a>
+
+        <a href="index.html">← Back to Home</a>
+    </header>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>Customer Registration</h1>
+            <p>Start planning your next journey with us!</p>
+        </div>
+
+        <form id="registrationForm">
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name"
+                    placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Mobile Number</label>
+                <input type="tel" id="phone"
+                    placeholder="Enter your mobile number"
+                    pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+                <label for="destination">Travel Destination</label>
+                <select id="destination" required>
+                    <option value="">Select destination</option>
+                    <option value="GOA">Goa</option>
+                    <option value="Manali">Manali</option>
+                    <option value="jaipur">Jaipur</option>
+                    <option value="kashmir">Kashmir</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Preferred Travel Date</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="people">Number of Travellers</label>
+                <input type="number" id="people"
+                    min="1" max="50" placeholder="Number of people"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Additional Requirements</label>
+                <textarea id="message"
+                    placeholder="Tell us about your travel plans"></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn">Submit Registration</button>
+
+            <div id="statusMessage" class="status-message" role="status"></div>
+
+            <p class="note">
+                Your details will be used to respond to your travel enquiry.
+            </p>
+
+        </form>
+
+    </main>
+
+    <script>
+        const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdOkPEDoKzktb6HMH6bKqrrRoHhXdXjRBIbgVS91md632tnnQ/formResponse";
+
+        const params = new URLSearchParams(window.location.search);
+        const presetDestination = params.get("destination");
+        if (presetDestination) {
+            const destinationSelect = document.getElementById("destination");
+            if ([...destinationSelect.options].some(opt => opt.value === presetDestination)) {
+                destinationSelect.value = presetDestination;
+            }
+        }
+
+        document.getElementById("registrationForm")
+        .addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const form = event.target;
+            const submitBtn = document.getElementById("submitBtn");
+            const statusMessage = document.getElementById("statusMessage");
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Submitting...";
+            statusMessage.className = "status-message";
+            statusMessage.textContent = "";
+
+            const dateValue = document.getElementById("date").value;
+            const [year, month, day] = dateValue ? dateValue.split("-") : ["", "", ""];
+
+            const formData = new URLSearchParams();
+            formData.append("entry.935084356", document.getElementById("name").value.trim());
+            formData.append("entry.89241936", document.getElementById("email").value.trim());
+            formData.append("entry.1706815674", document.getElementById("phone").value.trim());
+            formData.append("entry.957368858", document.getElementById("destination").value);
+            formData.append("entry.542343084_year", year);
+            formData.append("entry.542343084_month", month);
+            formData.append("entry.542343084_day", day);
+            formData.append("entry.1629883484", document.getElementById("people").value.trim());
+            formData.append("entry.1337664712", document.getElementById("message").value.trim());
+
+            try {
+                await fetch(GOOGLE_FORM_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: formData.toString()
+                });
+
+                form.reset();
+                statusMessage.className = "status-message success";
+                statusMessage.textContent = "Thank you! Your registration has been submitted successfully.";
+            } catch (error) {
+                statusMessage.className = "status-message error";
+                statusMessage.textContent = "Could not submit your registration. Please check your internet connection and try again.";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Submit Registration";
+            }
+        });
+    </script>
+
+</body>
+</html>
